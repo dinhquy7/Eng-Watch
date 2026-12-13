@@ -192,79 +192,79 @@
             </h1>
         </div>
 
-        <!-- Hàng Widget bên dưới đồng hồ (Trái: Từ vựng Anh-Mỹ | Phải: Nút tròn Widget như ảnh mẫu) -->
-        <div class="w-full mt-4 sm:mt-5 flex items-center justify-between gap-4">
+        <!-- Hàng Widget bên dưới đồng hồ (Trái: Từ vựng Anh-Mỹ | Phải: Cụm 3 nút tối ưu cho điện thoại) -->
+        <div class="w-full mt-4 sm:mt-5 flex items-center justify-between gap-2.5 sm:gap-4">
             
-            <!-- Cụm Widget Từ vựng Tiếng Anh-Mỹ (Bên trái) -->
-            <div id="vocabWidget" class="flex-1 min-w-0 text-left group">
+            <!-- Cụm Widget Từ vựng Tiếng Anh-Mỹ (Mở rộng không gian bên trái) -->
+            <div id="vocabWidget" class="flex-1 min-w-0 pr-1 text-left group">
                 <div id="vocabContent" class="vocab-fade-enter">
-                    <!-- Dòng 1: Từ vựng tiếng Anh in đậm + từ loại -->
-                    <div class="flex items-center gap-2">
-                        <h2 id="vocabWord" class="text-lg sm:text-xl font-bold text-white tracking-tight truncate drop-shadow-xs">
+                    <!-- Dòng 1: Từ vựng tiếng Anh + từ loại -->
+                    <div class="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
+                        <h2 id="vocabWord" class="text-[1.25rem] sm:text-2xl font-bold text-white tracking-tight break-words leading-tight drop-shadow-xs">
                             consequences
                         </h2>
-                        <span id="vocabPos" class="px-1.5 py-0.5 rounded-md bg-white/15 text-[11px] font-semibold text-white/90 shrink-0">
+                        <span id="vocabPos" class="px-1.5 py-0.5 rounded-md bg-white/15 text-[10px] sm:text-[11px] font-semibold text-white/90 shrink-0">
                             n.
                         </span>
                     </div>
 
-                    <!-- Dòng 2: Biểu tượng kính/loa + Phiên âm IPA chuẩn Mỹ + Badge tốc độ đọc nhanh -->
-                    <!-- Dòng 2: Biểu tượng loa + Phiên âm IPA chuẩn Mỹ (tách biệt hoàn toàn với nút tốc độ) -->
-                    <div class="mt-0.5 flex items-center gap-2 flex-wrap">
-                        <button id="speakBtn" title="Nghe phát âm tiếng Anh-Mỹ" class="inline-flex items-center gap-1.5 text-sm sm:text-[15px] font-medium text-white/90 hover:text-white active:scale-95 transition cursor-pointer">
-                            <!-- Icon loa lấy cảm hứng từ widget từ vựng trong ảnh mẫu -->
-                            <span id="speakerIconWrapper" class="inline-flex items-center justify-center text-white/95">
+                    <!-- Dòng 2: Biểu tượng loa + Phiên âm IPA chuẩn Mỹ -->
+                    <div class="mt-1 flex items-center gap-2">
+                        <button id="speakBtn" title="Nghe phát âm tiếng Anh-Mỹ" class="inline-flex items-center gap-1.5 text-sm sm:text-[15px] font-medium text-white/90 hover:text-white active:scale-95 transition cursor-pointer text-left">
+                            <span id="speakerIconWrapper" class="inline-flex items-center justify-center text-white/95 shrink-0">
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
                                 </svg>
                             </span>
-                            <span id="vocabIpa" class="tracking-normal font-normal text-white/95">/ˈkɑːn.sə.kwen.sɪz/</span>
+                            <span id="vocabIpa" class="tracking-normal font-normal text-white/95 break-all">/ˈkɑːn.sə.kwen.sɪz/</span>
                         </button>
                     </div>
 
                     <!-- Dòng 3: Nghĩa tiếng Việt -->
-                    <p id="vocabMeaning" class="mt-0.5 text-sm sm:text-[15px] font-medium text-white/90 leading-snug drop-shadow-xs">
+                    <p id="vocabMeaning" class="mt-1 text-sm sm:text-[15px] font-medium text-white/90 leading-snug drop-shadow-xs">
                         hậu quả, hệ quả
                     </p>
                 </div>
             </div>
 
-            <!-- Cụm điều khiển bên phải: Nút tốc độ đọc + Nút chuyển từ nhanh + Nút gạt iOS ON/OFF -->
+            <!-- Cụm 3 nút điều khiển bên phải: [Nút >> đứng riêng] + [Cột góc phải: Nút gạt ON/OFF ở trên, Tốc độ đọc ở dưới] -->
             <div class="flex items-center gap-2 shrink-0">
-                <!-- Nút chuyển nhanh tốc độ phát âm tách biệt nằm bên phải cùng mục chuyển từ -->
-                <button id="quickSpeedBadgeBtn" title="Đổi tốc độ phát âm (Slower 0.52x / Slow 0.72x / Normal 1.0x)" class="h-10 sm:h-11 px-2.5 sm:px-3 rounded-full ios-glass hover:bg-white/25 text-xs font-bold text-white tracking-tight active:scale-90 transition shadow-md cursor-pointer flex items-center justify-center">
-                    0.52x
-                </button>
-
-                <!-- Nút đổi từ tiếp theo nhỏ gọn -->
+                <!-- 1. Nút chuyển từ vựng tiếp theo đứng một mình -->
                 <button id="nextWordQuickBtn" title="Chuyển từ vựng tiếp theo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full ios-glass flex items-center justify-center text-white hover:bg-white/25 active:scale-90 transition shadow-md cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
                     </svg>
                 </button>
 
-                <!-- Nút gạt ON/OFF kiểu iOS với Tooltip nổi "Tự động chuyển từ mới" khi rê chuột -->
-                <div class="relative group flex flex-col items-center">
-                    <!-- Tooltip nổi hiển thị khi rê chuột lại gần nút gạt -->
-                    <div id="autoRemindTooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-200 translate-y-1 group-hover:translate-y-0 absolute -top-10 right-0 whitespace-nowrap px-3 py-1.5 rounded-xl bg-slate-900/90 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-medium text-white shadow-xl z-30">
-                        Tự động chuyển từ mới
-                        <div class="w-2 h-2 bg-slate-900/90 border-r border-b border-white/20 rotate-45 absolute -bottom-1 right-6"></div>
+                <!-- 2. Cột góc phải: Nút Tự động chuyển từ mới (trên) & Nút Tốc độ đọc (dưới) -->
+                <div class="flex flex-col items-end gap-1.5">
+                    <!-- Nút gạt ON/OFF kiểu iOS với Tooltip nổi "Tự động chuyển từ mới" -->
+                    <div class="relative group flex flex-col items-end">
+                        <div id="autoRemindTooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-200 translate-y-1 group-hover:translate-y-0 absolute -top-9 right-0 whitespace-nowrap px-2.5 py-1 rounded-xl bg-slate-900/95 backdrop-blur-md border border-white/20 text-[11px] font-medium text-white shadow-xl z-30">
+                            Tự động chuyển từ mới
+                            <div class="w-2 h-2 bg-slate-900/95 border-r border-b border-white/20 rotate-45 absolute -bottom-1 right-5"></div>
+                        </div>
+
+                        <button id="autoRemindToggleBtn" role="switch" aria-checked="true" aria-label="Tự động chuyển từ mới" class="relative w-[64px] h-8 sm:w-[68px] sm:h-[34px] rounded-full bg-emerald-500 border border-emerald-300/60 p-0.5 flex items-center transition-all duration-300 shadow-md cursor-pointer hover:brightness-105 focus:outline-none">
+                            <span id="switchLabelOn" class="absolute left-2 text-[9px] sm:text-[10px] font-extrabold tracking-wider text-white opacity-100 transition-opacity duration-200 select-none">
+                                ON
+                            </span>
+                            <span id="switchLabelOff" class="absolute right-2 text-[9px] sm:text-[10px] font-extrabold tracking-wider text-white/85 opacity-0 transition-opacity duration-200 select-none">
+                                OFF
+                            </span>
+
+                            <span id="switchThumb" class="relative z-10 w-6 h-6 sm:w-[28px] sm:h-[28px] rounded-full bg-white shadow-md transform translate-x-[32px] sm:translate-x-[34px] transition-transform duration-300 ease-out flex items-center justify-center">
+                                <span id="switchDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 transition-colors duration-300"></span>
+                            </span>
+                        </button>
                     </div>
 
-                    <!-- Nút gạt (Toggle Switch) iOS -->
-                    <button id="autoRemindToggleBtn" role="switch" aria-checked="false" aria-label="Tự động chuyển từ mới" class="relative w-[74px] h-10 sm:w-[78px] sm:h-[42px] rounded-full ios-glass p-1 flex items-center transition-all duration-300 shadow-lg cursor-pointer hover:bg-white/25 focus:outline-none">
-                        <!-- Nhãn chữ ON / OFF bên trong rãnh nút gạt -->
-                        <span id="switchLabelOn" class="absolute left-2.5 text-[10px] sm:text-[11px] font-extrabold tracking-wider text-white opacity-0 transition-opacity duration-200 select-none">
-                            ON
-                        </span>
-                        <span id="switchLabelOff" class="absolute right-2.5 text-[10px] sm:text-[11px] font-extrabold tracking-wider text-white/85 opacity-100 transition-opacity duration-200 select-none">
-                            OFF
-                        </span>
-
-                        <!-- Núm tròn trắng trượt mượt mà kiểu iOS -->
-                        <span id="switchThumb" class="relative z-10 w-8 h-8 sm:w-[34px] sm:h-[34px] rounded-full bg-white shadow-md transform translate-x-0 transition-transform duration-300 ease-out flex items-center justify-center">
-                            <span id="switchDot" class="w-2 h-2 rounded-full bg-slate-400 transition-colors duration-300"></span>
-                        </span>
+                    <!-- Nút Tốc độ đọc nằm ngay bên dưới nút gạt ở góc phải -->
+                    <button id="quickSpeedBadgeBtn" title="Đổi tốc độ phát âm (Slower 0.52x / Slow 0.72x / Normal 1.0x)" class="w-[64px] sm:w-[68px] h-7 sm:h-8 px-2 rounded-full ios-glass hover:bg-white/25 text-[11px] sm:text-xs font-bold text-white tracking-tight active:scale-90 transition shadow-sm cursor-pointer flex items-center justify-center gap-1">
+                        <svg class="w-3 h-3 text-white/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                        </svg>
+                        <span id="quickSpeedText">0.52x</span>
                     </button>
                 </div>
             </div>
@@ -1784,7 +1784,10 @@
             const modeName = speedNames[rate] || "Slower";
 
             // Cập nhật badge trên màn hình chính & trong Modal
-            if (els.quickSpeedBadgeBtn) {
+            const quickSpeedTextEl = document.getElementById("quickSpeedText");
+            if (quickSpeedTextEl) {
+                quickSpeedTextEl.textContent = formattedRate;
+            } else if (els.quickSpeedBadgeBtn) {
                 els.quickSpeedBadgeBtn.textContent = formattedRate;
             }
             if (els.currentSpeedLabelBadge) {
@@ -2024,11 +2027,11 @@
             els.autoRemindToggleBtn.setAttribute("aria-checked", state.autoRemind ? "true" : "false");
 
             if (state.autoRemind) {
-                // Trạng thái ON: Nền xanh lá chuẩn iOS (#34C759), núm tròn trượt sang phải
+                // Trạng thái ON: Nền xanh lá chuẩn iOS, núm tròn trượt sang phải
                 els.autoRemindToggleBtn.classList.remove("ios-glass");
                 els.autoRemindToggleBtn.classList.add("bg-emerald-500", "border", "border-emerald-300/60");
                 els.switchThumb.classList.remove("translate-x-0");
-                els.switchThumb.classList.add("translate-x-[34px]", "sm:translate-x-[36px]");
+                els.switchThumb.classList.add("translate-x-[32px]", "sm:translate-x-[34px]");
                 els.switchDot.classList.remove("bg-slate-400");
                 els.switchDot.classList.add("bg-emerald-500");
 
@@ -2045,7 +2048,7 @@
                 els.autoRemindToggleBtn.classList.add("ios-glass");
                 els.autoRemindToggleBtn.classList.remove("bg-emerald-500", "border", "border-emerald-300/60");
                 els.switchThumb.classList.add("translate-x-0");
-                els.switchThumb.classList.remove("translate-x-[34px]", "sm:translate-x-[36px]");
+                els.switchThumb.classList.remove("translate-x-[32px]", "sm:translate-x-[34px]");
                 els.switchDot.classList.add("bg-slate-400");
                 els.switchDot.classList.remove("bg-emerald-500");
 
